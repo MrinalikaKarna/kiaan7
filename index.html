@@ -1,0 +1,621 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Kiaan's 7th birthday</title>
+<meta name="claude:search" content="Birthday party invitation for Kiaan, who turns 7, with the party on January 23 at 12 pm at Scene75 in Brunswick, Ohio. Pokemon-themed page in yellow, red, sky blue and navy with an RSVP form: attending yes, no or maybe, guest name, guest count, email and phone. Look for: kids birthday invite, RSVP page, party invitation.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Nunito:wght@500;700;800&display=swap">
+<style>
+  /* Layout: full-bleed navy hero with a big "7" badge, then a white sheet holding the date card and the RSVP form. Single committed look. */
+  :root {
+    color-scheme: light;
+    --white: #ffffff;
+    --yellow: #fbd743;
+    --red: #ff1f1f;
+    --blue: #5db9ff;
+    --navy: #363b81;
+    --navy-soft: #eef0fa;
+    --line: #d5d8ee;
+    --font-display: "Bowlby One", "Arial Black", Impact, sans-serif;
+    --font-body: "Nunito", "Trebuchet MS", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body {
+    background: var(--white);
+    color: var(--navy);
+    font-family: var(--font-body);
+    font-size: 17px;
+    line-height: 1.5;
+  }
+  .wrap {
+    width: 100%;
+    max-width: 720px;
+    margin-inline: auto;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+  }
+
+  /* Hero */
+  .hero {
+    background:
+      radial-gradient(circle at 85% 20%, rgba(93,185,255,.55) 0 90px, transparent 91px),
+      linear-gradient(180deg, var(--navy) 0 82%, var(--yellow) 82% 100%);
+    color: var(--white);
+    margin-top: calc(-1 * env(safe-area-inset-top, 0px));
+    padding-top: calc(env(safe-area-inset-top, 0px) + 40px);
+    padding-bottom: 0;
+    overflow: hidden;
+  }
+  .hero .wrap { display: grid; gap: 8px; justify-items: start; padding-bottom: 28px; position: relative; }
+  .eyebrow {
+    font-weight: 800; letter-spacing: .14em; text-transform: uppercase; font-size: .8rem;
+    background: var(--yellow); color: var(--navy); padding: 6px 12px; border-radius: 999px;
+  }
+  h1 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: clamp(3.2rem, 17vw, 6.5rem);
+    line-height: .95;
+    margin: 6px 0 0;
+    color: var(--yellow);
+    text-shadow: 4px 4px 0 var(--red);
+    letter-spacing: .01em;
+    overflow-wrap: anywhere;
+  }
+  .sub { font-size: 1.25rem; font-weight: 800; max-width: 22ch; text-wrap: balance; margin: 0; }
+  .badge {
+    position: absolute; right: 0; top: 4px;
+    width: clamp(96px, 26vw, 150px); aspect-ratio: 1; max-width: 100%;
+  }
+  .ball-band { height: 0; }
+
+  /* Sheet */
+  main { padding-block: 28px 56px; display: grid; gap: 28px; }
+  h2 { font-family: var(--font-display); font-weight: 400; font-size: 1.6rem; margin: 0 0 12px; line-height: 1.1; text-wrap: balance; }
+  .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; }
+  .fact {
+    border: 3px solid var(--navy); border-radius: 18px; padding: 16px 18px; background: var(--white);
+    box-shadow: 5px 5px 0 var(--blue); min-width: 0;
+  }
+  .fact .label { font-size: .75rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--red); }
+  .fact .value { font-family: var(--font-display); font-size: 1.5rem; line-height: 1.15; margin-top: 4px; overflow-wrap: anywhere; }
+  .fact .note { font-size: .95rem; margin-top: 4px; }
+  .count { font-weight: 800; }
+
+  /* Form */
+  .form-card { border-radius: 22px; background: var(--navy); color: var(--white); padding: 22px 18px 26px; }
+  .form-card h2 { color: var(--yellow); }
+  .intro { margin: 0 0 18px; }
+  form { display: grid; gap: 18px; }
+  fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+  legend, label.lab { display: block; font-weight: 800; margin-bottom: 6px; padding: 0; }
+  .req { color: var(--yellow); }
+  .choices { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  .choice input { position: absolute; opacity: 0; pointer-events: none; }
+  .choice span {
+    display: block; text-align: center; font-weight: 800; padding: 12px 6px; border-radius: 14px;
+    background: var(--white); color: var(--navy); border: 3px solid var(--white); cursor: pointer;
+  }
+  .choice input:checked + span { background: var(--yellow); border-color: var(--yellow); box-shadow: 0 0 0 3px var(--red); }
+  .choice input:focus-visible + span { outline: 3px solid var(--blue); outline-offset: 3px; }
+  input[type=text], input[type=email], input[type=tel], input[type=number] {
+    width: 100%; font: inherit; font-weight: 700; color: var(--navy); background: var(--white);
+    border: 3px solid var(--white); border-radius: 14px; padding: 12px 14px;
+  }
+  input:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; border-color: var(--blue); }
+  input:disabled { background: #cfd3ee; }
+  input[aria-invalid=true] { border-color: var(--red); }
+  .row { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; }
+  .row > div { min-width: 0; }
+  .err { color: var(--yellow); font-weight: 800; font-size: .92rem; margin: 6px 0 0; min-height: 0; }
+  .err:empty { display: none; }
+  .hint { font-size: .88rem; opacity: .85; margin: 6px 0 0; }
+  button.send {
+    font: inherit; font-family: var(--font-display); font-size: 1.15rem; letter-spacing: .02em;
+    background: var(--red); color: var(--white); border: 3px solid var(--white); border-radius: 16px;
+    padding: 14px 20px; cursor: pointer; width: 100%;
+  }
+  button.send:hover { background: #e00000; }
+  button.send:focus-visible, button.copy:focus-visible { outline: 3px solid var(--yellow); outline-offset: 3px; }
+  button.send:disabled { opacity: .6; cursor: progress; }
+
+  .done { background: var(--yellow); color: var(--navy); border-radius: 18px; padding: 20px; }
+  .done h3 { font-family: var(--font-display); font-weight: 400; font-size: 1.5rem; margin: 0 0 6px; }
+  .done p { margin: 0 0 10px; }
+  .done pre { white-space: pre-wrap; overflow-wrap: anywhere; background: var(--white); border-radius: 12px; padding: 12px; margin: 0 0 10px; font-family: var(--font-body); font-weight: 700; }
+  button.copy { font: inherit; font-weight: 800; background: var(--navy); color: var(--white); border: 0; border-radius: 12px; padding: 10px 16px; cursor: pointer; }
+
+  /* Party decorations */
+  .hero { position: relative; }
+  .hero::before {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='260'%3E%3Ccircle cx='30' cy='40' r='5' fill='%23fbd743'/%3E%3Crect x='90' y='20' width='10' height='5' rx='1' fill='%235db9ff' transform='rotate(30 95 22)'/%3E%3Ccircle cx='170' cy='60' r='4' fill='%23ff1f1f'/%3E%3Crect x='240' y='30' width='11' height='5' rx='1' fill='%23ffffff' transform='rotate(-25 245 32)'/%3E%3Ccircle cx='60' cy='120' r='4' fill='%235db9ff'/%3E%3Crect x='130' y='110' width='10' height='5' rx='1' fill='%23ff1f1f' transform='rotate(60 135 112)'/%3E%3Ccircle cx='220' cy='140' r='5' fill='%23fbd743'/%3E%3Crect x='20' y='200' width='11' height='5' rx='1' fill='%23fbd743' transform='rotate(-40 25 202)'/%3E%3Ccircle cx='110' cy='220' r='4' fill='%23ffffff'/%3E%3Crect x='200' y='215' width='10' height='5' rx='1' fill='%235db9ff' transform='rotate(15 205 217)'/%3E%3Ccircle cx='280' cy='190' r='4' fill='%23ff1f1f'/%3E%3C/svg%3E");
+    background-size: 300px 260px;
+  }
+  .hero .wrap { z-index: 1; }
+  .bunting { display: block; width: 100%; height: 58px; margin-top: -1px; }
+  .head-row { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+  .head-row h2 { margin: 0; min-width: 0; }
+  .balloons { width: 96px; max-width: 30%; height: auto; flex: none; }
+  .form-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; }
+  .form-head > div { min-width: 0; }
+  .cake { width: 84px; max-width: 26%; height: auto; flex: none; }
+  .party-row { display: block; margin: 0 auto 6px; width: min(240px, 70%); height: auto; }
+  @media (prefers-reduced-motion: no-preference) {
+    .balloons { animation: float 4s ease-in-out infinite; transform-origin: 50% 100%; }
+    @keyframes float { 50% { transform: translateY(-5px) rotate(-2deg); } }
+    .flame { transform-box: fill-box; transform-origin: 50% 100%; animation: flick 1.4s ease-in-out infinite; }
+    @keyframes flick { 50% { transform: scale(.9, 1.1) rotate(3deg); } }
+  }
+
+  /* More party decorations */
+  .hero .wrap { --b: clamp(96px, 26vw, 150px); }
+  .sparkle { position: absolute; width: 26px; height: 26px; pointer-events: none; }
+  .sparkle.s1 { top: 2px; right: calc(var(--b) + 8px); }
+  .sparkle.s2 { top: calc(var(--b) + 10px); right: 6px; width: 20px; height: 20px; }
+  .sparkle.s3 { top: calc(var(--b) * .55); right: calc(var(--b) + 24px); width: 16px; height: 16px; }
+  .fact { position: relative; }
+  .sticker {
+    position: absolute; top: -20px; right: 10px; width: 64px; height: 64px; border-radius: 50%;
+    display: grid; place-items: center; text-align: center; padding: 6px;
+    background: var(--yellow); color: var(--red); border: 3px solid var(--navy);
+    font-family: var(--font-display); font-size: .6rem; line-height: 1.05; text-transform: uppercase;
+    transform: rotate(10deg);
+  }
+  .banner-strip {
+    overflow: hidden; background: var(--red); color: var(--white); border: 3px solid var(--navy);
+    border-radius: 14px; transform: rotate(-1.2deg); box-shadow: 4px 4px 0 var(--yellow);
+  }
+  .banner-strip .track { display: inline-flex; white-space: nowrap; font-family: var(--font-display); font-size: 1.05rem; letter-spacing: .04em; padding-block: 10px; }
+  .banner-strip .track span { padding-right: 1.2em; text-transform: uppercase; }
+  .banner-strip .star { color: var(--yellow); }
+  .form-card { position: relative; }
+  .form-card::before {
+    content: ""; position: absolute; left: 24px; right: 24px; top: -12px; height: 14px;
+    background: radial-gradient(circle at 12px 14px, var(--navy) 12px, transparent 12.5px) repeat-x;
+    background-size: 24px 14px;
+  }
+  .dots {
+    height: 22px; margin-top: 8px;
+    background:
+      radial-gradient(circle at 8px 6px, #ff1f1f 4px, transparent 4.5px),
+      radial-gradient(circle at 24px 15px, #5db9ff 4px, transparent 4.5px),
+      radial-gradient(circle at 40px 6px, #363b81 4px, transparent 4.5px);
+    background-size: 48px 22px; background-repeat: repeat-x;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .sparkle { animation: twinkle 2.4s ease-in-out infinite; transform-origin: 50% 50%; }
+    .sparkle.s2 { animation-delay: .8s; }
+    .sparkle.s3 { animation-delay: 1.5s; }
+    @keyframes twinkle { 50% { transform: scale(.55) rotate(25deg); opacity: .6; } }
+    .banner-strip .track { animation: slide 24s linear infinite; }
+    @keyframes slide { to { transform: translateX(-50%); } }
+  }
+
+  /* Public guest list */
+  .coming h2 { margin-bottom: 4px; }
+  .coming .total { font-weight: 800; margin: 0 0 12px; color: var(--red); }
+  .coming ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; }
+  .coming li { display: flex; align-items: center; justify-content: space-between; gap: 10px; border: 3px solid var(--navy); border-radius: 14px; padding: 10px 14px; min-width: 0; overflow-wrap: anywhere; }
+  .coming .nm { font-weight: 800; }
+  .coming .st { font-size: .9rem; font-weight: 800; white-space: nowrap; }
+  .pill { display: inline-block; border-radius: 999px; padding: 2px 10px; margin-right: 6px; color: var(--navy); }
+  .pill.Yes { background: var(--yellow); }
+  .pill.Maybe { background: var(--blue); }
+  .pill.No { background: var(--navy-soft); }
+  .coming .empty { border-style: dashed; justify-content: center; font-weight: 700; }
+
+  /* Host list */
+  .host { border: 3px dashed var(--navy); border-radius: 18px; padding: 16px 18px; }
+  .host h2 { font-size: 1.25rem; }
+  .tally { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 12px; padding: 0; list-style: none; }
+  .tally li { background: var(--navy-soft); border-radius: 999px; padding: 4px 12px; font-weight: 800; }
+  .host ul.list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+  .host ul.list li { border-top: 2px solid var(--line); padding-top: 10px; overflow-wrap: anywhere; }
+  .host .who { font-weight: 800; }
+  .host .meta { font-size: .92rem; }
+
+  footer { text-align: center; padding-block: 8px 24px; font-weight: 800; }
+  @media (max-width: 440px) {
+    .badge { top: -6px; }
+    .sub { max-width: 14ch; }
+    .choice span { padding: 12px 2px; font-size: .95rem; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .badge { animation: bob 3.2s ease-in-out infinite; }
+    @keyframes bob { 50% { transform: translateY(-6px) rotate(4deg); } }
+  }
+</style>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="eyebrow">You're invited</span>
+    <h1>Kiaan</h1>
+    <p class="sub">is turning 7. Please join us for his Pokémonistic birthday celebration!</p>
+    <svg class="sparkle s1" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 0 L15 9 L24 12 L15 15 L12 24 L9 15 L0 12 L9 9Z" fill="#fbd743"/></svg>
+    <svg class="sparkle s2" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 0 L15 9 L24 12 L15 15 L12 24 L9 15 L0 12 L9 9Z" fill="#ffffff"/></svg>
+    <svg class="sparkle s3" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 0 L15 9 L24 12 L15 15 L12 24 L9 15 L0 12 L9 9Z" fill="#5db9ff"/></svg>
+    <svg class="badge" viewBox="0 0 120 120" role="img" aria-label="Number 7 on a yellow badge">
+      <circle cx="60" cy="60" r="56" fill="#fbd743" stroke="#ffffff" stroke-width="6"/>
+      <circle cx="60" cy="60" r="44" fill="none" stroke="#ff1f1f" stroke-width="5" stroke-dasharray="3 9" stroke-linecap="round"/>
+      <text x="60" y="84" text-anchor="middle" font-family="Bowlby One, Arial Black, Impact, sans-serif" font-size="76" fill="#363b81">7</text>
+    </svg>
+  </div>
+</header>
+
+<svg class="bunting" aria-hidden="true" focusable="false">
+  <defs>
+    <pattern id="pennants" width="200" height="58" patternUnits="userSpaceOnUse">
+      <polygon points="0,6 50,6 25,50" fill="#ff1f1f" stroke="#363b81" stroke-width="2.5" stroke-linejoin="round"/>
+      <polygon points="50,6 100,6 75,50" fill="#5db9ff" stroke="#363b81" stroke-width="2.5" stroke-linejoin="round"/>
+      <polygon points="100,6 150,6 125,50" fill="#fbd743" stroke="#363b81" stroke-width="2.5" stroke-linejoin="round"/>
+      <polygon points="150,6 200,6 175,50" fill="#363b81"/>
+      <rect x="0" y="3" width="200" height="4" fill="#363b81"/>
+    </pattern>
+  </defs>
+  <rect width="100%" height="58" fill="url(#pennants)"/>
+</svg>
+
+<main class="wrap">
+  <section aria-labelledby="when">
+    <div class="head-row">
+      <h2 id="when">Party details</h2>
+      <svg class="balloons" viewBox="0 0 120 100" aria-hidden="true" focusable="false">
+        <g fill="none" stroke="#363b81" stroke-width="2" stroke-linecap="round">
+          <path d="M32 61 Q40 80 62 96"/><path d="M62 55 Q60 78 62 96"/><path d="M92 63 Q84 80 62 96"/>
+        </g>
+        <g stroke="#363b81" stroke-width="3">
+          <ellipse cx="32" cy="36" rx="20" ry="25" fill="#ff1f1f"/>
+          <ellipse cx="92" cy="38" rx="20" ry="25" fill="#fbd743"/>
+          <ellipse cx="62" cy="30" rx="20" ry="25" fill="#5db9ff"/>
+        </g>
+        <g fill="#ffffff" opacity=".6">
+          <ellipse cx="25" cy="26" rx="4" ry="7"/><ellipse cx="85" cy="28" rx="4" ry="7"/><ellipse cx="55" cy="20" rx="4" ry="7"/>
+        </g>
+        <g fill="#363b81">
+          <polygon points="32,61 28,67 36,67"/><polygon points="92,63 88,69 96,69"/><polygon points="62,55 58,61 66,61"/>
+        </g>
+      </svg>
+    </div>
+    <div class="facts">
+      <div class="fact">
+        <span class="sticker" aria-hidden="true">Save the date!</span>
+        <div class="label">Date</div>
+        <div class="value">Saturday, Jan 23, 2027</div>
+        <div class="note count" id="countdown"></div>
+      </div>
+      <div class="fact">
+        <div class="label">Time and place</div>
+        <div class="value">12 pm at Scene75</div>
+        <div class="note"><a href="https://www.google.com/maps/search/?api=1&amp;query=Scene75%2C+3688+Center+Rd%2C+Brunswick%2C+OH+44212" target="_blank" rel="noopener">3688 Center Rd, Brunswick, OH 44212</a></div>
+      </div>
+      <div class="fact">
+        <div class="label">Theme</div>
+        <div class="value">Pokémon trainers</div>
+        <div class="note">Bring your best trainer energy.</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="banner-strip" aria-hidden="true">
+    <div class="track">
+      <span>Happy birthday Kiaan <b class="star">★</b> Turning 7 <b class="star">★</b> Pokémon party <b class="star">★</b></span>
+      <span>Happy birthday Kiaan <b class="star">★</b> Turning 7 <b class="star">★</b> Pokémon party <b class="star">★</b></span>
+      <span>Happy birthday Kiaan <b class="star">★</b> Turning 7 <b class="star">★</b> Pokémon party <b class="star">★</b></span>
+      <span>Happy birthday Kiaan <b class="star">★</b> Turning 7 <b class="star">★</b> Pokémon party <b class="star">★</b></span>
+    </div>
+  </div>
+
+  <section class="form-card" aria-labelledby="rsvp">
+    <div class="form-head">
+      <div>
+        <h2 id="rsvp">We would love to see you there!</h2>
+        <p class="intro">Please RSVP so we can plan food and games for every trainer.</p>
+      </div>
+      <svg class="cake" viewBox="0 0 100 108" aria-hidden="true" focusable="false">
+        <g stroke="#ffffff" stroke-width="3" stroke-linejoin="round">
+          <rect x="6" y="96" width="88" height="8" rx="4" fill="#5db9ff"/>
+          <rect x="14" y="68" width="72" height="30" rx="6" fill="#fbd743"/>
+          <rect x="28" y="46" width="44" height="24" rx="5" fill="#ffffff"/>
+          <rect x="46" y="26" width="8" height="22" rx="2" fill="#5db9ff"/>
+        </g>
+        <path d="M28 52 Q28 46 34 46 H66 Q72 46 72 52 V55 Q69 62 66 55 Q63 62 60 55 Q57 62 54 55 Q51 62 48 55 Q45 62 42 55 Q39 62 36 55 Q33 62 30 55 Z" fill="#ff1f1f"/>
+        <g fill="#ff1f1f">
+          <circle cx="26" cy="86" r="3.5"/><circle cx="42" cy="86" r="3.5"/><circle cx="58" cy="86" r="3.5"/><circle cx="74" cy="86" r="3.5"/>
+        </g>
+        <g class="flame">
+          <path d="M50 6 Q59 17 50 26 Q41 17 50 6Z" fill="#fbd743"/>
+          <path d="M50 14 Q54 19 50 24 Q46 19 50 14Z" fill="#ff1f1f"/>
+        </g>
+      </svg>
+    </div>
+
+    <form id="rsvp-form" novalidate action="https://api.web3forms.com/submit" method="POST">
+      <fieldset>
+        <legend>Attending <span class="req" aria-hidden="true">*</span></legend>
+        <div class="choices" role="radiogroup" aria-label="Attending">
+          <label class="choice"><input type="radio" name="attending" value="Yes" required><span>Yes</span></label>
+          <label class="choice"><input type="radio" name="attending" value="No"><span>No</span></label>
+          <label class="choice"><input type="radio" name="attending" value="Maybe"><span>Maybe</span></label>
+        </div>
+        <p class="err" id="err-attending" role="alert"></p>
+      </fieldset>
+
+      <div class="row">
+        <div>
+          <label class="lab" for="guest-name">Guest name <span class="req" aria-hidden="true">*</span></label>
+          <input type="text" id="guest-name" name="name" autocomplete="name" placeholder="Parent or guardian name">
+          <p class="err" id="err-name" role="alert"></p>
+        </div>
+        <div>
+          <label class="lab" for="guest-count">Guest count <span class="req" aria-hidden="true">*</span></label>
+          <input type="number" id="guest-count" name="count" min="1" max="12" step="1" inputmode="numeric" value="1">
+          <p class="hint" id="count-hint">Include everyone in your group, kids and adults.</p>
+          <p class="err" id="err-count" role="alert"></p>
+        </div>
+      </div>
+
+      <div class="row">
+        <div>
+          <label class="lab" for="guest-phone">Phone number <span class="req" aria-hidden="true">*</span></label>
+          <input type="tel" id="guest-phone" name="phone" autocomplete="tel" inputmode="tel" placeholder="(555) 123-4567">
+          <p class="err" id="err-phone" role="alert"></p>
+        </div>
+        <div>
+          <label class="lab" for="guest-email">Email</label>
+          <input type="email" id="guest-email" name="email" autocomplete="email" inputmode="email" placeholder="name@example.com">
+          <p class="err" id="err-email" role="alert"></p>
+        </div>
+      </div>
+
+      <p class="err" id="err-form" role="alert"></p>
+      <button class="send" type="submit" id="send">Send my RSVP</button>
+    </form>
+
+    <div class="done" id="done" hidden aria-live="polite"></div>
+  </section>
+
+  <section class="coming" id="coming" hidden aria-labelledby="coming-h">
+    <h2 id="coming-h">Who's coming</h2>
+    <p class="total" id="coming-total" aria-live="polite"></p>
+    <ul id="coming-list"></ul>
+  </section>
+
+  <section class="host" id="host" hidden aria-labelledby="host-h">
+    <h2 id="host-h">RSVPs so far</h2>
+    <ul class="tally" id="tally"></ul>
+    <ul class="list" id="list"></ul>
+  </section>
+</main>
+
+<div class="dots" aria-hidden="true"></div>
+
+<footer class="wrap">
+  <svg class="party-row" viewBox="0 0 320 130" aria-hidden="true" focusable="false">
+    <g stroke="#363b81" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+      <rect x="56" y="110" width="208" height="12" rx="6" fill="#5db9ff"/>
+      <rect x="78" y="74" width="164" height="38" rx="8" fill="#fbd743"/>
+      <rect x="100" y="48" width="120" height="28" rx="7" fill="#ffffff"/>
+      <rect x="109" y="30" width="6" height="18" rx="2" fill="#ff1f1f"/><rect x="125" y="30" width="6" height="18" rx="2" fill="#5db9ff"/><rect x="141" y="30" width="6" height="18" rx="2" fill="#fbd743"/><rect x="157" y="30" width="6" height="18" rx="2" fill="#ff1f1f"/><rect x="173" y="30" width="6" height="18" rx="2" fill="#5db9ff"/><rect x="189" y="30" width="6" height="18" rx="2" fill="#fbd743"/><rect x="205" y="30" width="6" height="18" rx="2" fill="#ff1f1f"/>
+    </g>
+    <path d="M100 54 Q100 48 108 48 H212 Q220 48 220 54 V56 Q216 66 212 56 Q208 66 204 56 Q200 66 196 56 Q192 66 188 56 Q184 66 180 56 Q176 66 172 56 Q168 66 164 56 Q160 66 156 56 Q152 66 148 56 Q144 66 140 56 Q136 66 132 56 Q128 66 124 56 Q120 66 116 56 Q112 66 108 56 Q104 66 100 56 Z" fill="#ff1f1f"/>
+    <path class="flame" d="M112 16 Q117 23 112 29 Q107 23 112 16Z" fill="#fbd743" stroke="none"/><path class="flame" d="M128 16 Q133 23 128 29 Q123 23 128 16Z" fill="#fbd743" stroke="none"/><path class="flame" d="M144 16 Q149 23 144 29 Q139 23 144 16Z" fill="#fbd743" stroke="none"/><path class="flame" d="M160 16 Q165 23 160 29 Q155 23 160 16Z" fill="#fbd743" stroke="none"/><path class="flame" d="M176 16 Q181 23 176 29 Q171 23 176 16Z" fill="#fbd743" stroke="none"/><path class="flame" d="M192 16 Q197 23 192 29 Q187 23 192 16Z" fill="#fbd743" stroke="none"/><path class="flame" d="M208 16 Q213 23 208 29 Q203 23 208 16Z" fill="#fbd743" stroke="none"/>
+    <g fill="#363b81"><circle cx="98" cy="93" r="4"/><circle cx="118" cy="93" r="4"/><circle cx="202" cy="93" r="4"/><circle cx="222" cy="93" r="4"/></g>
+    <text x="160" y="104" text-anchor="middle" font-family="Bowlby One, Arial Black, Impact, sans-serif" font-size="30" fill="#ff1f1f" stroke="#363b81" stroke-width="1.5">7</text>
+    <g stroke="#363b81" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M26 74 Q34 98 42 118 M52 62 Q46 92 42 118" fill="none" stroke-width="2"/>
+      <ellipse cx="26" cy="52" rx="17" ry="22" fill="#ff1f1f"/>
+      <ellipse cx="52" cy="40" rx="17" ry="22" fill="#5db9ff"/>
+      <polygon points="26,74 22,80 30,80" fill="#363b81"/><polygon points="52,62 48,68 56,68" fill="#363b81"/>
+      <rect x="268" y="88" width="42" height="30" rx="3" fill="#ff1f1f"/>
+      <rect x="264" y="78" width="50" height="12" rx="3" fill="#ff1f1f"/>
+      <rect x="286" y="78" width="6" height="40" fill="#fbd743" stroke-width="2"/>
+      <path d="M289 78 Q276 62 274 73 Q274 79 289 78 Q304 79 304 73 Q302 62 289 78Z" fill="#fbd743"/>
+    </g>
+    <g fill="#fbd743" stroke="#363b81" stroke-width="2" stroke-linejoin="round">
+      <path d="M92 14 L95 22 L103 25 L95 28 L92 36 L89 28 L81 25 L89 22Z"/>
+      <path d="M244 10 L246 16 L252 18 L246 20 L244 26 L242 20 L236 18 L242 16Z"/>
+    </g>
+  </svg>
+  Gotta celebrate them all!
+</footer>
+
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var form = $("rsvp-form"), countEl = $("guest-count"), done = $("done");
+
+  /* Countdown to the party day */
+  try {
+    var now = new Date();
+    var party = new Date(2027, 0, 24);
+    var days = Math.ceil((party - new Date(now.getFullYear(), now.getMonth(), now.getDate())) / 86400000);
+    $("countdown").textContent = days > 1 ? days + " days to go" : days === 1 ? "Tomorrow!" : days === 0 ? "It's today!" : "";
+  } catch (e) {}
+
+  /* "No" means nobody is coming, so the count becomes 0 */
+  var lastCount = "1";
+  function syncCount() {
+    var sel = form.querySelector('input[name="attending"]:checked');
+    if (sel && sel.value === "No") {
+      if (!countEl.disabled) lastCount = countEl.value || "1";
+      countEl.value = "0"; countEl.disabled = true;
+      $("count-hint").textContent = "No problem. We'll miss you!";
+    } else {
+      if (countEl.disabled) countEl.value = lastCount;
+      countEl.disabled = false;
+      $("count-hint").textContent = "Include everyone in your group, kids and adults.";
+    }
+  }
+  form.addEventListener("change", function (e) { if (e.target.name === "attending") syncCount(); });
+
+  function setErr(field, msg) {
+    var el = $("err-" + field); if (el) el.textContent = msg || "";
+    var input = { name: "guest-name", count: "guest-count", email: "guest-email", phone: "guest-phone" }[field];
+    if (input) $(input).setAttribute("aria-invalid", msg ? "true" : "false");
+  }
+
+  function validate() {
+    var ok = true, first = null;
+    ["attending", "name", "count", "email", "phone", "form"].forEach(function (f) { setErr(f, ""); });
+    function bad(field, msg, focusId) { setErr(field, msg); ok = false; if (!first) first = focusId; }
+
+    var sel = form.querySelector('input[name="attending"]:checked');
+    if (!sel) bad("attending", "Choose Yes, No or Maybe.", null);
+    var name = $("guest-name").value.trim();
+    if (name.length < 2) bad("name", "Enter the guest name.", "guest-name");
+    var count = Number(countEl.value);
+    var minCount = sel && sel.value === "No" ? 0 : 1;
+    if (countEl.value === "" || !Number.isInteger(count) || count < minCount || count > 12) bad("count", "Enter a whole number from " + minCount + " to 12.", "guest-count");
+    var email = $("guest-email").value.trim();
+    if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) bad("email", "Enter a valid email, like name@example.com.", "guest-email");
+    var phone = $("guest-phone").value.trim();
+    var digits = phone.replace(/\D/g, "");
+    if (!phone) bad("phone", "Phone number is required.", "guest-phone");
+    else if (!/^[0-9+().\-\s]+$/.test(phone) || digits.length < 10 || digits.length > 15) bad("phone", "Enter a phone number with at least 10 digits.", "guest-phone");
+
+    if (!ok) {
+      var target = first ? $(first) : form.querySelector('input[name="attending"]');
+      if (target) target.focus();
+      return null;
+    }
+    return { attending: sel.value, name: name, count: count, email: email, phone: phone };
+  }
+
+  function summaryText(r) {
+    return "RSVP for Kiaan's 7th birthday (Jan 23, 12 pm, Scene75)\n" +
+      "Attending: " + r.attending + "\nGuest name: " + r.name + "\nGuest count: " + r.count +
+      "\nEmail: " + r.email + "\nPhone: " + r.phone;
+  }
+
+  function showDone(r, saved) {
+    form.hidden = true;
+    done.hidden = false;
+    done.textContent = "";
+    var h = document.createElement("h3");
+    var p = document.createElement("p");
+    if (saved) {
+      h.textContent = r.attending === "No" ? "Thanks for letting us know" : r.attending === "Maybe" ? "Got it, fingers crossed" : "See you there, trainer!";
+      p.textContent = "Your RSVP is saved. The party is Saturday, Jan 23 at 12 pm at Scene75 in Brunswick. Kiaan's family may reach you at " + r.phone + ".";
+      done.append(h, p);
+    } else {
+      h.textContent = "One more step";
+      p.textContent = "This page couldn't save your RSVP. Copy it and send it to Kiaan's family directly at mrinalika.karna@gmail.com.";
+      var pre = document.createElement("pre"); pre.textContent = summaryText(r);
+      var btn = document.createElement("button"); btn.type = "button"; btn.className = "copy"; btn.textContent = "Copy my RSVP";
+      btn.addEventListener("click", function () {
+        function fallback() {
+          var range = document.createRange(); range.selectNodeContents(pre);
+          var s = window.getSelection(); s.removeAllRanges(); s.addRange(range);
+          btn.textContent = "Selected. Press copy on your device";
+        }
+        try { navigator.clipboard.writeText(summaryText(r)).then(function () { btn.textContent = "Copied"; }, fallback); }
+        catch (e) { fallback(); }
+      });
+      done.append(h, p, pre, btn);
+    }
+  }
+
+  var dbPromise = (window.claude && claude.use) ? claude.use("db").catch(function () { return null; }) : Promise.resolve(null);
+
+    form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    var r = validate();
+    if (!r) return;
+
+    const formData = new FormData(form);
+    formData.append("access_key", "b8b98f04-b3d3-4662-a138-426ecbf2eb3c");
+
+    var submitBtn = $("send");
+    const originalText = submitBtn.textContent;
+    submitBtn.disabled = true;
+    submitBtn.textContent = "Sending...";
+
+    try {
+        const response = await fetch("https://api.web3forms.com/submit", {
+            method: "POST",
+            body: formData
+        });
+
+        const data = await response.json();
+        if (response.ok) {
+            showDone(r, true);
+        } else {
+            showDone(r, false);
+        }
+
+    } catch (error) {
+        showDone(r, false);
+    } finally {
+        submitBtn.textContent = originalText;
+        submitBtn.disabled = false;
+    }
+});
+
+  /* Public "Who's coming" list: first name, response, guest count */
+  (function coming() {
+    dbPromise.then(function (db) {
+      if (!db) return;
+      var sec = $("coming"), list = $("coming-list"), total = $("coming-total");
+      sec.hidden = false;
+      var timer = setTimeout(function () { total.textContent = "The guest list can't be reached right now."; }, 10000);
+      db.collection("guestlist").orderBy("submittedAt", "asc").onSnapshot(function (snap) {
+        if (!snap.metadata.fromCache) clearTimeout(timer);
+        list.textContent = "";
+        var yes = 0;
+        snap.docs.forEach(function (d) {
+          var v = d.data() || {};
+          var att = ["Yes", "Maybe", "No"].indexOf(v.attending) >= 0 ? v.attending : "Maybe";
+          var n = Number(v.count) || 0;
+          if (att === "Yes") yes += n;
+          var li = document.createElement("li");
+          var nm = document.createElement("span"); nm.className = "nm"; nm.textContent = String(v.firstName || "Guest");
+          var st = document.createElement("span"); st.className = "st";
+          var pill = document.createElement("span"); pill.className = "pill " + att; pill.textContent = att;
+          st.append(pill, document.createTextNode(att === "No" ? "" : n + (n === 1 ? " guest" : " guests")));
+          li.append(nm, st); list.append(li);
+        });
+        if (!snap.docs.length) {
+          var li = document.createElement("li"); li.className = "empty"; li.textContent = "No RSVPs yet. Be the first!"; list.append(li);
+        }
+        total.textContent = yes > 0 ? yes + (yes === 1 ? " guest is" : " guests are") + " coming so far" : "";
+      }, function () { clearTimeout(timer); total.textContent = "The guest list can't be shown right now."; });
+    }).catch(function () {});
+  })();
+
+  /* Host-only list of responses (Editors and the owner) */
+  (function host() {
+    if (!(window.claude && claude.use)) return;
+    Promise.all([claude.use("user").catch(function () { return null; }), dbPromise]).then(function (res) {
+      var user = res[0], db = res[1];
+      if (!user || !db) return null;
+      return Promise.resolve(user.canEdit()).then(function (can) { return can ? db : null; });
+    }).then(function (db) {
+      if (!db) return;
+      $("host").hidden = false;
+      db.collection("rsvps").orderBy("submittedAt", "desc").onSnapshot(function (snap) {
+        var tally = { Yes: 0, Maybe: 0, No: 0 }, guests = 0, list = $("list");
+        list.textContent = "";
+        snap.docs.forEach(function (d) {
+          var v = d.data() || {};
+          if (tally[v.attending] !== undefined) tally[v.attending]++;
+          if (v.attending === "Yes") guests += Number(v.count) || 0;
+          var li = document.createElement("li");
+          var who = document.createElement("div"); who.className = "who";
+          who.textContent = String(v.name || "") + " · " + String(v.attending || "") + " · " + (Number(v.count) || 0) + " guest" + ((Number(v.count) || 0) === 1 ? "" : "s");
+          var meta = document.createElement("div"); meta.className = "meta";
+          meta.textContent = String(v.email || "") + " · " + String(v.phone || "");
+          li.append(who, meta); list.append(li);
+        });
+        var t = $("tally"); t.textContent = "";
+        [["Yes", tally.Yes], ["Maybe", tally.Maybe], ["No", tally.No], ["Guests coming", guests]].forEach(function (x) {
+          var li = document.createElement("li"); li.textContent = x[0] + ": " + x[1]; t.append(li);
+        });
+        if (!snap.docs.length) { var li = document.createElement("li"); li.textContent = "No RSVPs yet."; list.append(li); }
+      }, function () {});
+    }).catch(function () {});
+  })();
+})();
+</script>
+
+</body></html>
